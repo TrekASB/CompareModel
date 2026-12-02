@@ -1,0 +1,23 @@
+{
+  "Id": "e88a27008c9344178a8c0eb4c7578744",
+  "Name": "CompareModel",
+  "Description": "",
+  "Language": "TypeScript",
+  "Kind": "Other",
+  "Function": null,
+  "Origin": "",
+  "Software": "Local",
+  "ProjectOwner": "Edin Dzakmic",
+  "NorconsultProjectNumber": "",
+  "MainScript": "",
+  "RunCommand": "node dev-server.mjs",
+  "Icon": "",
+  "IconColor": "",
+  "Scripts": [
+    {
+      "Path": "xml.js",
+      "IsRunnable": false
+    }
+  ],
+  "Dependencies": []
+}

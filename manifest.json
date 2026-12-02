@@ -1,0 +1,9 @@
+{
+  "url": "https://trekasb.github.io/CompareModel/index.html",
+  "title": "CompareModel",
+  "icon": "https://trekasb.github.io/CompareModel/assets/Process_Model_32.png",
+  "description": "Revisjonssammenligning for IFC, XML, LandXML og DWG",
+  "extensionType": [
+    "3dviewer"
+  ]
+}
