@@ -50,5 +50,8 @@ await test('LandXML: enhetskonvertering og kontroll av datagrunnlag', async () =
   await rejects(() => compare(file(land()),file(land(0,'meter',1,true))), /Duplikat/);
 });
 
+const {testNative} = await import('./test-native.js');
+await test('3D: testoppsett', () => testNative(test, assert, rejects));
+
 document.getElementById('results').textContent = checks.join('\n');
 document.documentElement.dataset.result = checks.every(check => check.startsWith('PASS ')) ? 'pass' : 'fail';

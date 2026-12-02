@@ -17,7 +17,9 @@ CompareModel er en prototype for revisjonssammenligning i Trimble Connect 3D-vis
 | LandXML | Gjenkjennes i `.xml` fra rotelementet, eller åpnes som `.landxml`. Sammenligner navngitte TIN-flater og navngitte 3D-linjer med `PntList3D`. 3D og CSV. | Matcher på type og navn/ID; forutsetter NEZ og kjent lineær enhet. Linjeføringer, rørnett, parseller, enkeltpunkter, buer og klotoider er ikke analysert. |
 | DWG | SHA-256 og filstørrelse; viser om filinnholdet er forskjellig. Valgfri visuell side-ved-side/sveip i Trimble 3D for revisjoner fra Connect. | **Ingen objekt- eller geometridifferanse.** Trimble-forhåndsvisningen er beta og krever live-verifisering av historisk versjonsvalg. |
 
-Binær sjekk gjelder også `.trb`. IFC Smart Matching er valgfritt og heuristisk; gult betyr usikkert, ikke et bekreftet objektpar. Store IFC-/LandXML-filer kan belaste nettleseren.
+Binær sjekk gjelder også `.trb`. Ved visuell forhåndsvisning holdes begge 3D-rutene åpne ved fanebytte. **Synkroniser kamera** blir tilgjengelig først når Trimble bekrefter at begge valgte revisjoner er lastet. Hvis bekreftelsen uteblir, kan du prøve forhåndsvisningen igjen eller åpne revisjonene direkte i Trimble Connect. Den binære kontrollen påvirkes ikke.
+
+IFC Smart Matching er valgfritt og heuristisk; gult betyr usikkert, ikke et bekreftet objektpar. Store IFC-/LandXML-filer kan belaste nettleseren.
 
 ## Publisering
 
@@ -26,4 +28,4 @@ Aktiver GitHub Pages fra `main` / `/(root)` i [CompareModel](https://github.com/
 ## Test
 
 - `node test.mjs`: klassifisering, matching og binær sammenligning.
-- Kjør lokalserveren og åpne `tests.html` for adaptertester i nettleseren.
+- Kjør lokalserveren og åpne `tests.html` for adapter- og 3D-regresjonstester i nettleseren. 3D-testene simulerer Trimble API-et og erstatter ikke en test i et ekte prosjekt.

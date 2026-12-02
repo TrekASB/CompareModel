@@ -35,6 +35,8 @@ function matchInWorker(a,b,config){return new Promise((resolve,reject)=>{const w
 function update(){ $('run').disabled=busy||!tc.valid(); $('run-local').disabled=busy||!$('local-old').files.length||!$('local-new').files.length }document.addEventListener('revisionchange',update);$('search').oninput=refresh;$('fit').onclick=fit;$('only').onclick=()=>{const input=$('legend').querySelector('[data-kind=same]');input.checked=!input.checked;filters.same=input.checked;refresh()};$('export').onclick=()=>{const esc=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';const csv=['Objekt-ID;Objekt;Objekttype;Endring;Matchingmetode;Score;Detaljer',...rows.map(r=>[r.id,(r.b||r.a).name,(r.b||r.a).entity,kinds[r.type][0],r.method,r.score,JSON.stringify(r.changes)].map(esc).join(';'))].join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='CompareModel.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function resetResult() {
   closeNative();
+  $('open-native').onclick = null;
+  $('open-native').disabled = false;
   rows = [];
   for (const id of ['binary-result','open-native','result-note','side-binary-note','swipe-binary-note','view-stage','legend']) $(id).hidden = true;
   for (const id of ['revision-fit','fit','only','export']) $(id).disabled = true;
@@ -91,15 +93,18 @@ async function run(local) {
       if (sel) {
         const button = $('open-native');
         button.hidden = false;
-        button.onclick = async () => {
+        const preview = async () => {
           button.disabled = true;
           try {
+            $('result-note').textContent = 'Visuell beta. Den binære kontrollen gir ingen objektdifferanse.';
             await openNative(sel, tc.embedContext(), labels);
-            if (!button.hidden) $('result-note').textContent = 'Visuell beta: kontroller at begge valgte revisjoner er lastet.';
           } catch (e) {
-            if (!button.hidden) $('result-note').textContent = '3D-forhåndsvisningen feilet: ' + e.message + ' Den binære kontrollen er fortsatt tilgjengelig.';
-          } finally { button.disabled = false; }
+            if (button.onclick === preview) $('result-note').textContent = '3D-forhåndsvisningen feilet: ' + e.message + ' Den binære kontrollen er fortsatt tilgjengelig.';
+          } finally {
+            if (button.onclick === preview) button.disabled = false;
+          }
         };
+        button.onclick = preview;
       }
       $('tab-model').click();
       status(`Ferdig: binær ${type}-kontroll.`);
